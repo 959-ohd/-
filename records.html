@@ -84,6 +84,17 @@ a{ text-decoration:none; color:inherit; }
 .chart-stat b{ color:var(--blue-deep); }
 
 /* ---------- 记录列表 ---------- */
+.rec-filter{ display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.rec-filter input{
+  flex:1; min-width:180px; height:42px; padding:0 12px; font-size:14.5px;
+  border:1.5px solid var(--line); border-radius:10px; background:#fbfdff; outline:none; font-family:inherit; color:var(--ink);
+}
+.rec-filter select{
+  height:42px; padding:0 10px; border:1.5px solid var(--line); border-radius:10px;
+  background:#fbfdff; font-size:14px; font-family:inherit; color:var(--ink); outline:none;
+}
+.rec-filter input:focus, .rec-filter select:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.12); background:#fff; }
+.list-count{ font-size:12.5px; color:var(--muted); margin:0 0 10px; }
 .rec-list{ display:flex; flex-direction:column; gap:10px; }
 .rec-row{
   display:flex; align-items:flex-start; gap:12px;
@@ -220,6 +231,22 @@ a{ text-decoration:none; color:inherit; }
   <!-- ===== 4. 全部记录 ===== -->
   <section class="card">
     <h2>全部记录</h2>
+    <div class="rec-filter">
+      <input type="search" id="recSearch" placeholder="搜索备注 / 项目 / 日期，如：逆风、1000" aria-label="搜索成绩记录">
+      <select id="recFilter" aria-label="按项目筛选">
+        <option value="">全部项目</option>
+        <option value="800">800 米</option>
+        <option value="1000">1000 米</option>
+        <option value="1500">1500 米</option>
+        <option value="2000">2000 米</option>
+        <option value="3000">3000 米</option>
+        <option value="5000">5000 米</option>
+        <option value="10000">10000 米</option>
+        <option value="21098">半程马拉松</option>
+        <option value="42195">全程马拉松</option>
+      </select>
+    </div>
+    <p class="list-count" id="listCount"></p>
     <div class="rec-list" id="recList"></div>
     <p class="list-empty" id="listEmpty">暂无记录</p>
   </section>
@@ -266,7 +293,13 @@ a{ text-decoration:none; color:inherit; }
     }catch(e){ return []; }
   }
   function save(list){
-    try{ localStorage.setItem(KEY, JSON.stringify(list)); }catch(e){}
+    try{ localStorage.setItem(KEY, JSON.stringify(list)); return true; }
+    catch(e){ return false; }
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
   }
 
   /* ---------- 成绩解析 ----------
@@ -454,18 +487,40 @@ a{ text-decoration:none; color:inherit; }
       + (diff === 0 ? "成绩持平" : dir + "<b>" + fmtTime(Math.abs(diff)) + "</b>");
   }
 
-  /* ---------- 渲染：全部记录列表 ---------- */
+  /* ---------- 渲染：全部记录列表（支持关键词搜索 + 项目筛选） ---------- */
   function renderList(){
-    var list = load().slice().sort(function(a,b){
+    var all = load().slice().sort(function(a,b){
       if(a.date === b.date) return (b.created_at||"") < (a.created_at||"") ? -1 : 1;
       return a.date < b.date ? 1 : -1;             // 新的在前
     });
-    var wrap = $("recList"), empty = $("listEmpty");
-    if(!list.length){ wrap.innerHTML = ""; empty.style.display = ""; return; }
+    var kw = ($("recSearch").value || "").trim().toLowerCase();
+    var evFilter = $("recFilter").value;
+    var wrap = $("recList"), empty = $("listEmpty"), count = $("listCount");
+
+    var list = all.filter(function(r){
+      if(evFilter && r.event !== evFilter) return false;
+      if(!kw) return true;
+      var E0 = EVENTS[r.event] || { name:r.event, dist:1, useHour:false };
+      var hay = [E0.name, r.note || "", r.date || "", fmtTime(r.seconds, E0.useHour)].join(" ").toLowerCase();
+      return hay.indexOf(kw) > -1;
+    });
+
+    count.textContent = all.length
+      ? ("共 " + all.length + " 条记录" + ((kw || evFilter) ? "，当前显示 " + list.length + " 条" : ""))
+      : "";
+
+    if(!list.length){
+      wrap.innerHTML = "";
+      empty.style.display = "";
+      empty.textContent = all.length
+        ? "没有匹配的记录，换个关键词，或把筛选切回「全部项目」试试。"
+        : "暂无记录";
+      return;
+    }
     empty.style.display = "none";
 
     var bests = {};
-    list.forEach(function(r){
+    all.forEach(function(r){
       if(!bests[r.event] || r.seconds < bests[r.event].seconds) bests[r.event] = r;
     });
 
@@ -475,7 +530,7 @@ a{ text-decoration:none; color:inherit; }
       var tagCls = r.type === "race" ? "tag race" : (r.type === "train" ? "tag train" : "tag");
       var sub = [];
       if(E.dist && E.dist !== 1) sub.push(fmtPace(r.seconds / E.dist) + "/km");
-      sub.push((r.note || "").trim() ? r.note : "");
+      sub.push((r.note || "").trim() ? esc(r.note) : "");
       return "<div class='rec-row'>"
         + "<div class='rec-main'>"
           + "<div class='rec-top'>"
@@ -527,17 +582,27 @@ a{ text-decoration:none; color:inherit; }
       return;
     }
 
+    var dateVal = $("date").value || todayStr();
     var list = load();
+    var dup = list.some(function(r){
+      return r.event === ev && r.seconds === sec && r.date === dateVal && r.type === $("type").value;
+    });
+    if(dup && !confirm("已经记过一条相同的成绩（" + E.name + " " + fmtTime(sec, E.useHour) + "），还要再记一条吗？")) return;
+
     list.push({
       id: "r" + Date.now() + Math.floor(Math.random()*1000),
       event: ev,
       seconds: sec,
-      date: $("date").value || todayStr(),
+      date: dateVal,
       type: $("type").value,
       note: ($("note").value || "").trim(),
       created_at: nowStr()
     });
-    save(list);
+    if(!save(list)){
+      err.style.color = "var(--red)";
+      err.textContent = "保存失败：本地存储空间不足或被浏览器禁用。请先到「我的」页面导出备份，再清理部分旧记录。";
+      return;
+    }
 
     // 保存后把趋势图切到刚记录的项目，避免“记了 1000 米、图还停在 800 米”的错位
     $("chartEvent").value = ev;
@@ -563,13 +628,15 @@ a{ text-decoration:none; color:inherit; }
     if(!btn) return;
     var id = btn.getAttribute("data-id");
     if(!confirm("确定删除这条成绩记录吗？删除后无法恢复。")) return;
-    save(load().filter(function(r){ return r.id !== id; }));
+    if(!save(load().filter(function(r){ return r.id !== id; }))){ alert("删除失败：浏览器本地存储不可用"); return; }
     renderAll();
   });
 
-  /* ---------- 切换趋势图项目 ---------- */
+  /* ---------- 切换趋势图项目 / 搜索筛选 ---------- */
   $("chartEvent").addEventListener("change", drawChart);
   $("event").addEventListener("change", updateHint);
+  $("recSearch").addEventListener("input", renderList);
+  $("recFilter").addEventListener("change", renderList);
 
   /* 窗口尺寸变化（如手机横竖屏切换）时重绘图表，避免文字被拉伸 */
   var resizeTimer = null;
