@@ -219,7 +219,7 @@ body{
     <p>如果它真的帮到了你的训练，你可以自愿打赏一瓶水，支持我们继续更新；不打赏也完全不影响使用任何功能。</p>
 
     <!-- 收款码：已接入同目录 qrcode.png（微信收款码）；想更换，直接替换该图片文件即可。 -->
-    <img class="qr-img" src="qrcode.png" alt="微信收款码" style="width:184px;height:184px;object-fit:contain;border-radius:12px;border:1px solid #e3edfb;background:#fff;margin:18px auto 10px;display:block">
+    <img class="qr-img" src="qrcode.png" alt="微信收款码" loading="lazy" style="width:184px;height:184px;object-fit:contain;border-radius:12px;border:1px solid #e3edfb;background:#fff;margin:18px auto 10px;display:block">
     <p class="vol">自愿支持 · 金额随意 · 感谢每一位为跑道笔记补水的跑者</p>
   </section>
 
@@ -636,14 +636,19 @@ body{
   $("favBtn").addEventListener("click", function(){
     var hash = buildShareHash();
     var btn = this;
-    if(PDStore.hasPlan(hash)){
-      PDStore.removePlanByHash(hash);
-      updateFavBtn();
-      return;
-    }
-    if(PDStore.addPlan({ title: planTitle(), hash: hash, created_at: nowStr() })){
-      btn.textContent = "已收藏 ✓";
-      setTimeout(updateFavBtn, 1400);
+    try{
+      if(PDStore.hasPlan(hash)){
+        PDStore.removePlanByHash(hash);
+        updateFavBtn();
+        return;
+      }
+      if(PDStore.addPlan({ title: planTitle(), hash: hash, created_at: nowStr() })){
+        btn.textContent = "已收藏 ✓";
+        setTimeout(updateFavBtn, 1400);
+      }
+    }catch(e){
+      btn.textContent = "收藏失败：存储不可用，先去「我的」导出备份";
+      setTimeout(updateFavBtn, 2400);
     }
   });
 
