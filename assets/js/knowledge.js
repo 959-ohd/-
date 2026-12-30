@@ -114,7 +114,209 @@
       title:"步频与跑姿", cat:"train",
       tags:["训练方法","步频","跑姿","落地","效率"],
       line:"轻快的小步快频，比硬拉大步更省力护膝。",
-      points:[本文省略]
+      points:[
+        "步频指每分钟落地次数，优秀中长跑选手多在 170～180 步/分左右（因人而异）。",
+        "稍高步频、落点靠近身体重心，能减少触地时间和膝盖冲击；跨大步、脚跟砸地制动明显、更伤膝。",
+        "不要刻意大幅改动作，可用节拍器或跑步歌单，每周小幅提高 3～5 步，逐步适应。",
+        "保持上身放松微前倾、摆臂前后不交叉，比纠结「前掌还是后掌落地」更重要。"
+      ]
+    },
+    {
+      title:"力量训练与核心", cat:"train",
+      tags:["训练方法","力量","核心","深蹲","俯卧撑"],
+      line:"跑步是用腿跑、靠核心稳住的。",
+      points:[
+        "臀、腿、核心力量能提升蹬伸效率、维持跑姿稳定，是预防损伤的关键。",
+        "学生可练深蹲、弓步、臀桥、提踵、平板支撑，每周 2 次、每次 15～20 分钟即可。",
+        "力量训练放在轻松跑日或单独安排，高强度间歇日不要再大重量练腿。",
+        "臀中肌薄弱常导致膝盖内扣、落地不稳，侧向蚌式、侧抬腿很有帮助。"
+      ]
+    },
+    {
+      title:"跑前热身", cat:"injury",
+      tags:["损伤预防","热身","动态拉伸","拉伤"],
+      line:"冷肌肉直接冲速度，最容易拉伤。",
+      points:[
+        "热身顺序：5～8 分钟慢跑或跳绳让身体微微出汗，再做动态动作，最后几次加速跑。",
+        "动态动作为主：高抬腿、后踢腿、小步跑、弓步走、侧弓步、开合跳，把髋膝踝活动开。",
+        "强度课前（间歇、测试）加 2～3 次 60～80 米逐级加速，让身体进入比赛节奏。",
+        "开跑前不要长时间做静态压腿，肌肉被拉长放松后反而更影响发力，静态拉伸留到跑后。"
+      ]
+    },
+    {
+      title:"跑后拉伸与放松", cat:"recover",
+      tags:["恢复","拉伸","放松","冷身"],
+      line:"跑完先慢走，再静态拉伸。",
+      points:[
+        "冲线后不要立刻坐下站立，先慢走 3～5 分钟让心率平稳、血液回流。",
+        "静态拉伸每个动作保持 20～30 秒、轻微酸胀即可，重点是小腿、大腿前侧、大腿后侧、臀部和髂腰肌。",
+        "拉伸不能直接「排乳酸」，但能缓解肌肉紧张、保持关节活动度。",
+        "有条件可泡沫轴放松大腿和小腿，注意别直接压在关节和骨头上。"
+      ]
+    },
+    {
+      title:"睡眠与恢复", cat:"recover",
+      tags:["恢复","睡眠","休息","超量恢复"],
+      line:"学生党最被低估的训练增强剂是睡觉。",
+      points:[
+        "训练后的修复和适应主要在深睡眠中完成，长期熬夜会直接拖慢成绩、增加受伤率。",
+        "青少年建议每天 8～9 小时睡眠；大强度训练或比赛前一天更要保证。",
+        "持续几天晨脉比平时高 5～10 次、起床疲惫、配速上不去，往往是恢复不足，应减量。",
+        "恢复手段优先级：睡眠 ＞ 合理饮食 ＞ 拉伸放松，保健品和恢复仪都在其后。"
+      ]
+    },
+    {
+      title:"跑步膝（髌股疼痛）", cat:"injury",
+      tags:["损伤预防","膝盖","跑步膝","髌股疼痛"],
+      line:"膝盖前方酸痛，大多是负荷和力量问题，不是半月板。",
+      points:[
+        "典型表现：膝盖骨周围酸痛，上下楼、下蹲、久坐起身时明显。",
+        "常见诱因：跑量突增、股四头肌和臀部力量不足、膝内扣、跑鞋过旧。",
+        "处理：暂停间歇和冲刺，改游泳/骑车等低冲击运动，强化臀中肌和股四头肌（如靠墙静蹲、臀桥）。",
+        "疼痛持续不缓解或出现肿胀、卡顿、打软腿，要及时就医，不要硬扛训练。"
+      ]
+    },
+    {
+      title:"胫骨应力综合征（外胫夹）", cat:"injury",
+      tags:["损伤预防","小腿","胫骨","骨膜炎"],
+      line:"小腿前内侧骨头边疼，常见于跑量猛增的新手。",
+      points:[
+        "表现：小腿胫骨旁按压痛、开跑时疼、跑开后可能减轻。",
+        "诱因：跑量突然增加、硬地跑、落脚过重、小腿力量不足、旧鞋缓冲衰减。",
+        "处理：减量、避开水泥硬地（选塑胶跑道）、跑后冰敷、加强提踵和小腿力量。",
+        "若固定一个点持续剧痛、走路也痛，要警惕应力性骨折，停止跑步并就医。"
+      ]
+    },
+    {
+      title:"足底筋膜炎与跟腱问题", cat:"injury",
+      tags:["损伤预防","足底","跟腱","脚跟痛"],
+      line:"晨起第一步脚心痛、跟腱发紧，要尽早处理。",
+      points:[
+        "足底筋膜炎：脚跟或足底晨起落地剧痛，走几步稍缓解；常因小腿紧张、足弓受力异常、跑鞋不当。",
+        "跟腱炎：跟腱按压痛、跑后或晨起僵硬，多与强度跳跃突增、热身不足有关。",
+        "自我处理：减少跑量和跳跃，用筋膜球踩足底、做小腿拉伸、循序渐进练提踵。",
+        "选鞋底不要过软塌陷，扁平足/高足弓可咨询是否需要足弓支撑。"
+      ]
+    },
+    {
+      title:"补水与电解质", cat:"fuel",
+      tags:["营养装备","补水","电解质","抽筋","中暑"],
+      line:"口渴才喝水，已经轻度脱水。",
+      points:[
+        "脱水会让心率升高、配速变慢；天热时 1 小时以上的跑步建议中途补水。",
+        "日常跑步前中后少量多次饮水；长时间大量出汗时，光喝白水不够，要补钠（电解质）。",
+        "电解质流失多可能引发抽筋、乏力，但抽筋也与疲劳、强度有关，不能全怪缺水。",
+        "高温天注意防中暑，出现头晕、恶心、停止出汗、皮肤发烫要立刻停下降温。"
+      ]
+    },
+    {
+      title:"碳水、糖原与赛前饮食", cat:"fuel",
+      tags:["营养装备","碳水","糖原","饮食","早餐"],
+      line:"中长跑烧的主要是糖原，碳水不是敌人。",
+      points:[
+        "学生训练量大，主食（米饭、面、杂粮）要吃够，长期低碳水会没力气、恢复差。",
+        "跑前 1～2 小时吃易消化的碳水（香蕉、面包），别空腹上间歇，也别吃油腻大餐。",
+        "800/1000 米考试当天：提前 1～2 小时吃七分饱的常规早餐，别尝试没吃过的新食物。",
+        "跑后 30～60 分钟内补充碳水加蛋白质（如牛奶、鸡蛋、面包），帮助恢复。"
+      ]
+    },
+    {
+      title:"跑鞋与装备", cat:"fuel",
+      tags:["营养装备","跑鞋","装备","选购"],
+      line:"合脚的跑鞋比任何花哨装备都重要。",
+      points:[
+        "选跑鞋以合脚、舒适为准，脚趾前留约一指空间，下午或运动后脚略胀时试鞋更准。",
+        "慢跑训练鞋以缓冲保护为主；碳板竞速鞋是给高水平比赛用的，学生日常训练不建议长期穿。",
+        "跑鞋有寿命，一般累计 500～800 公里后中底弹性衰减、保护变差，应更换。",
+        "棉袜吸汗后易磨脚，可选运动袜；跑步钥匙、校服口袋硬物赛前清空。"
+      ]
+    },
+    {
+      title:"中考 800/1000 米训练与比赛战术", cat:"train",
+      tags:["训练方法","中考","800米","1000米","配速","战术"],
+      line:"匀速起步、后程顶住，是最稳的考试策略。",
+      points:[
+        "配速分配：前 200 米不要被人群带快，按目标配速匀速跑；前程冲太猛后程必崩。",
+        "平时用本站配速计算器，把目标成绩换算成每圈（400 米）用时，练到对配速有感觉。",
+        "呼吸可尝试两步一吸两步一呼，配合摆臂节奏；最后 150～200 米靠摆臂带动、咬牙冲刺。",
+        "训练周期：先用 2～3 周有氧慢跑打底，再每周 1 次 400 米间歇、1 次节奏跑，考前 3～5 天减量调整。",
+        "考试当天：提前到场热身、跑 2～3 次加速，穿平时训练习惯的鞋，不要当天换新鞋。"
+      ]
     }
   ];
+
+  /* ---------- 渲染分类按钮 ---------- */
+  var activeCat = "all";
+  var kwInput = $("kw");
+
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.textContent = c.name;
+    b.setAttribute("data-cat", c.key);
+    if(c.key === "all") b.classList.add("on");
+    b.addEventListener("click", function(){
+      activeCat = c.key;
+      document.querySelectorAll("#cats button").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      render();
+    });
+    $("cats").appendChild(b);
+  });
+
+  /* ---------- 关键词高亮 ---------- */
+  function esc(s){ return s.replace(/[&<>"]/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]; }); }
+  function hl(text, q){
+    var safe = esc(text);
+    if(!q) return safe;
+    var qs = q.trim().split(/\s+/).filter(Boolean).map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); });
+    if(!qs.length) return safe;
+    return safe.replace(new RegExp("(" + qs.join("|") + ")", "gi"), "<mark>$1</mark>");
+  }
+
+  /* ---------- 渲染结果 ---------- */
+  function catName(key){ var n=""; CATS.forEach(function(c){ if(c.key===key) n=c.name; }); return n; }
+
+  function render(){
+    var q = kwInput.value.trim();
+    var list = DB.filter(function(it){
+      if(activeCat !== "all" && it.cat !== activeCat) return false;
+      if(!q) return true;
+      var hay = (it.title + " " + it.tags.join(" ") + " " + it.points.join(" ")).toLowerCase();
+      return q.toLowerCase().split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+    });
+
+    $("meta").textContent = q
+      ? ("关键词「" + q + "」找到 " + list.length + " 条相关知识")
+      : ("共 " + list.length + " 条知识");
+
+    if(list.length === 0){
+      $("results").innerHTML = '<div class="empty"><span class="big">🔍</span>没有找到相关知识<br>试试换个关键词，或切换到「全部」分类</div>';
+      return;
+    }
+    var html = "";
+    list.forEach(function(it){
+      html += '<article class="k-item">'
+        + '<h3><span class="cat-dot">' + catName(it.cat) + '</span>' + hl(it.title, q) + '</h3>'
+        + '<div class="tags">' + it.tags.map(function(t){ return "<i>" + hl(t, q) + "</i>"; }).join("") + '</div>'
+        + '<ul>' + it.points.map(function(p){ return "<li>" + hl(p, q) + "</li>"; }).join("") + '</ul>'
+        + '<div class="one-line">一句话：' + hl(it.line, q) + '</div>'
+        + '</article>';
+    });
+    $("results").innerHTML = html;
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  kwInput.addEventListener("input", render);
+  document.querySelectorAll(".hot button").forEach(function(b){
+    b.addEventListener("click", function(){
+      kwInput.value = b.getAttribute("data-q");
+      activeCat = "all";
+      document.querySelectorAll("#cats button").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-cat")==="all"); });
+      render();
+      kwInput.focus();
+    });
+  });
+
+  $("year").textContent = new Date().getFullYear();
+  render();
 })();
