@@ -649,7 +649,7 @@ section{ scroll-margin-top:72px; }
       <p>如果它真的帮到了你的训练，你可以自愿打赏一瓶水，支持我们继续更新；不打赏也完全不影响使用任何功能。</p>
 
       <!-- 收款码：已接入同目录 qrcode.png（微信收款码）；想更换，直接替换该图片文件即可。 -->
-      <img class="qr-img" src="qrcode.png" alt="微信收款码" style="width:184px;height:184px;object-fit:contain;border-radius:12px;border:1px solid #e3edfb;background:#fff;margin:18px auto 10px;display:block">
+      <img class="qr-img" src="qrcode.png" alt="微信收款码" loading="lazy" style="width:184px;height:184px;object-fit:contain;border-radius:12px;border:1px solid #e3edfb;background:#fff;margin:18px auto 10px;display:block">
       <p class="vol">自愿支持 · 金额随意 · 感谢每一位为跑道笔记补水的跑者</p>
     </div>
   </div>
@@ -711,12 +711,25 @@ section{ scroll-margin-top:72px; }
     navToggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
   });
 
+  function closeMenu(){
+    navLinks.classList.remove('show');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+  // 点击菜单面板以外的空白区域，或按 Esc，自动收起移动端菜单
+  document.addEventListener('click', function(e){
+    if(!navLinks.classList.contains('show')) return;
+    if(navLinks.contains(e.target) || navToggle.contains(e.target)) return;
+    closeMenu();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+
   // 点击菜单里的链接后自动收起面板（锚点链接）
   navLinks.addEventListener('click', function(e){
     if(e.target.tagName === 'A'){
-      navLinks.classList.remove('show');
-      navToggle.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
+      closeMenu();
     }
   });
 
