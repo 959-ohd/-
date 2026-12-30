@@ -12,9 +12,11 @@
   var PLAN_KEY    = "track_notes_plans_v1";      // 收藏的训练计划
   var RECORD_KEY  = "track_notes_records_v1";    // 成绩记录（与 records.html 一致）
   var RECOVERY_KEY= "track_notes_recovery_v1";   // 恢复自查历史（与 recovery.html 一致）
+  var LAST_BACKUP_KEY = "track_notes_last_backup_v1"; // 最近一次导出备份的时间
   var BACKUP_TAG  = "PD1:";                      // 备份码前缀，便于识别
+  var STORAGE_LIMIT = 5 * 1024 * 1024;           // 浏览器 localStorage 常见上限约 5 MB（用于占用提示的估算值）
 
-  /* 通用：读取数组 / 写入数组 */
+  /* 通用：读取数组 / 写入数组（写入失败会抛出带说明的错误，避免“以为存上了”） */
   function readArray(key){
     try{
       var v = JSON.parse(localStorage.getItem(key));
@@ -22,7 +24,14 @@
     }catch(e){ return []; }
   }
   function writeArray(key, arr){
-    localStorage.setItem(key, JSON.stringify(arr));
+    try{
+      localStorage.setItem(key, JSON.stringify(arr));
+    }catch(e){
+      var isQuota = !!(e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014));
+      var err = new Error(isQuota ? "本地存储空间已满，请先到「我的」页面导出备份，再清理旧记录。" : "浏览器本地存储不可用（无痕/隐私模式可能受限）。");
+      err.isQuota = isQuota;
+      throw err;
+    }
   }
 
   /* ---------------- 收藏计划（本机） ---------------- */
@@ -160,6 +169,31 @@
     return { checkinsAdded: cAdded, plansAdded: pAdded, recordsAdded: rAdded, recoveryAdded: vAdded };
   }
 
+  /* ---------------- 成绩记录 / 恢复自查（只读，供“我的”页统计） ---------------- */
+  function getRecords(){ return readArray(RECORD_KEY); }
+  function getRecovery(){ return readArray(RECOVERY_KEY); }
+
+  /* ---------------- 存储占用估算（供“我的”页提示） ---------------- */
+  function storageUsage(){
+    var bytes = 0;
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        var v = localStorage.getItem(k) || "";
+        bytes += (k.length + v.length) * 2;   // localStorage 按 UTF-16 计，每个字符 2 字节
+      }
+    }catch(e){}
+    return { bytes: bytes, limit: STORAGE_LIMIT };
+  }
+
+  /* ---------------- 最近一次备份时间 ---------------- */
+  function markBackup(){
+    try{ localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString()); }catch(e){}
+  }
+  function getLastBackup(){
+    try{ return localStorage.getItem(LAST_BACKUP_KEY) || ""; }catch(e){ return ""; }
+  }
+
   /* 触发浏览器下载 .json 备份文件 */
   function downloadBackup(){
     var obj = buildBackup();
@@ -173,6 +207,7 @@
     document.body.appendChild(a); a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    markBackup();   // 记录“已备份”方便下次提醒
   }
 
   window.PDStore = {
@@ -186,6 +221,11 @@
     removePlan: removePlan,
     removePlanByHash: removePlanByHash,
     getCheckins: getCheckins,
+    getRecords: getRecords,
+    getRecovery: getRecovery,
+    storageUsage: storageUsage,
+    markBackup: markBackup,
+    getLastBackup: getLastBackup,
     buildBackup: buildBackup,
     encodeBackup: encodeBackup,
     decodeBackup: decodeBackup,
