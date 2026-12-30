@@ -6,71 +6,8 @@
 <title>实战指南 · 跑道笔记</title>
 <meta name="description" content="跑道笔记实战指南：学生平价跑鞋/运动袜/心率手环避雷，赛前饮食补糖与电解质（食堂版），起跑跟跑冲刺呼吸与中考体测考场避坑，纯经验不带货。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231668dc'/%3E%3Cg stroke='white' stroke-width='4' stroke-linecap='round' fill='none'%3E%3Cpath d='M14 50 L30 18'/%3E%3Cpath d='M27 50 L33 18'/%3E%3Cpath d='M40 50 L36 18'/%3E%3Cpath d='M53 50 L39 18'/%3E%3C/g%3E%3C/svg%3E">
-<style>
-/* ===== 实战指南（蓝白运动风，与站点统一，纯内联无外部资源） ===== */
-:root{
-  --blue:#1668dc; --blue-deep:#0a3d8f; --blue-bright:#3d8bfd;
-  --blue-soft:#eaf2ff; --ink:#16233b; --muted:#5a6b85;
-  --line:#dbe7f7; --bg:#f5f9ff; --white:#fff;
-  --ok:#16a34a; --warn:#d97706;
-  --radius:14px; --shadow:0 8px 24px rgba(16,60,130,.08);
-}
-*{ margin:0; padding:0; box-sizing:border-box; }
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.75; -webkit-font-smoothing:antialiased;
-}
-.container{ max-width:860px; margin:0 auto; padding:0 20px; }
-
-.site-header{ background:linear-gradient(160deg,var(--blue-deep),var(--blue)); color:#fff; padding:26px 0 58px; }
-.header-row{ display:flex; align-items:center; gap:12px; }
-.header-row svg{ width:36px; height:36px; }
-.header-row h1{ font-size:21px; font-weight:800; }
-.header-row small{ display:block; font-size:11px; opacity:.8; letter-spacing:2px; }
-.header-link{ margin-left:auto; font-size:13.5px; color:#cfe2ff; text-decoration:underline; }
-
-.card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin-bottom:16px; }
-.head-card{ margin-top:-34px; }
-.head-card h2{ font-size:18px; font-weight:800; margin-bottom:4px; }
-.head-card .sub{ font-size:13.5px; color:var(--muted); }
-
-/* 顶部 tab */
-.tabs{ display:flex; gap:8px; margin:14px 0 4px; }
-.tabs button{
-  flex:1; padding:11px 8px; font-size:14.5px; font-weight:700; cursor:pointer; font-family:inherit;
-  border:1.5px solid var(--line); background:#fbfdff; border-radius:12px; color:var(--ink);
-}
-.tabs button.on{ border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 6px 16px rgba(22,104,220,.22); }
-.panel{ display:none; }
-.panel.show{ display:block; animation:fade .25s ease; }
-@keyframes fade{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:none; } }
-
-/* 内容卡 */
-.g-card{ background:var(--white); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:14px; box-shadow:var(--shadow); }
-.g-card h3{ font-size:16.5px; font-weight:800; color:var(--blue-deep); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
-.g-card h3 .n{ flex:none; width:24px; height:24px; border-radius:7px; background:var(--blue); color:#fff; font-size:13px;
-  display:flex; align-items:center; justify-content:center; }
-.g-card ul{ list-style:none; }
-.g-card li{ position:relative; padding-left:18px; margin:6px 0; font-size:14.5px; }
-.g-card li::before{ content:""; position:absolute; left:2px; top:11px; width:6px; height:6px; border-radius:50%; background:var(--blue-bright); }
-.g-card li b{ color:var(--ink); }
-
-/* 可做 / 避雷 / 平替 提示框 */
-.box{ border-radius:8px; padding:9px 13px; margin-top:10px; font-size:13.5px; line-height:1.7; }
-.box.ok{ background:#eafaf0; border-left:3px solid var(--ok); color:#176332; }
-.box.no{ background:#fdf3e6; border-left:3px solid var(--warn); color:#8a4f06; }
-.box.tip{ background:#f3f7fd; border-left:3px solid var(--blue); color:#33455f; }
-.box b{ display:block; font-size:13px; margin-bottom:2px; }
-
-.section-title{ font-size:15px; font-weight:800; color:var(--blue-deep); margin:18px 4px 10px; }
-
-.site-footer{ text-align:center; padding:10px 10px 30px; font-size:12.5px; color:var(--muted); }
-@media (max-width:560px){
-  .tabs{ flex-direction:column; }
-  .card{ padding:18px; }
-}
-@media (prefers-reduced-motion:reduce){ .panel.show{ animation:none; } }
-</style>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/guide.css">
 </head>
 <body>
 
@@ -232,19 +169,6 @@ body{
   <p>© <span id="year"></span> 跑道笔记 · 实战指南（个人经验，仅供参考，不构成购买建议）</p>
 </footer>
 
-<script>
-/* tab 切换：纯显示/隐藏，不依赖任何框架 */
-var tabs = document.querySelectorAll(".tabs button");
-var panels = document.querySelectorAll(".panel");
-tabs.forEach(function(btn){
-  btn.addEventListener("click", function(){
-    var t = btn.getAttribute("data-t");
-    tabs.forEach(function(b){ b.classList.toggle("on", b===btn); });
-    panels.forEach(function(p){ p.classList.toggle("show", p.getAttribute("data-panel")===t); });
-    window.scrollTo({ top:0, behavior:"smooth" });
-  });
-});
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+<script src="assets/js/guide.js"></script>
 </body>
 </html>
