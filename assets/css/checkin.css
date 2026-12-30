@@ -1,0 +1,140 @@
+/* 跑道笔记 · checkin.html 页面样式（独立文件）
+   公共颜色 / 圆角 / 阴影变量在 base.css 中定义 */
+
+/* 本页专用变量 */
+:root{
+  --green:#16a34a;
+  --red:#dc2626;
+}
+
+/* ============================================================
+   跑步打卡页 · 样式（蓝白运动风，与首页保持一致，纯内联无外部资源）
+   ============================================================ */
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+a{ color:var(--blue); text-decoration:none; }
+.container{ max-width:960px; margin:0 auto; padding:0 20px; }
+
+/* ---------- 顶部 ---------- */
+.site-header{
+  background:linear-gradient(160deg,var(--blue-deep),var(--blue));
+  color:#fff; padding:30px 0 64px; position:relative; overflow:hidden;
+}
+.site-header::after{ /* 底部一条淡淡的跑道透视线 */
+  content:""; position:absolute; left:0; right:0; bottom:0; height:46px;
+  background:
+    linear-gradient(170deg,transparent 46%,rgba(255,255,255,.28) 47%,transparent 49%),
+    linear-gradient(190deg,transparent 46%,rgba(255,255,255,.28) 47%,transparent 49%);
+}
+.header-inner{ display:flex; align-items:center; gap:12px; }
+.header-inner svg{ width:38px; height:38px; flex:none; }
+.header-inner h1{ font-size:22px; font-weight:800; letter-spacing:1px; }
+.header-inner small{ display:block; font-size:12px; font-weight:400; opacity:.8; letter-spacing:2px; }
+.header-sub{ margin-top:14px; font-size:14.5px; opacity:.9; }
+
+/* ---------- 布局：表单 + 记录，桌面左右两栏 ---------- */
+.layout{ display:grid; grid-template-columns:340px 1fr; gap:22px; margin-top:-42px; position:relative; z-index:2; padding-bottom:60px; align-items:start; }
+.card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; }
+.card h2{ font-size:18px; font-weight:800; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.card h2::before{ content:""; width:5px; height:18px; border-radius:3px; background:var(--blue); }
+
+/* ---------- 表单 ---------- */
+.form-group{ margin-bottom:15px; }
+.form-group label{ display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
+.form-group input{
+  width:100%; height:44px; padding:0 12px; font-size:16px; /* 16px 防止 iOS 聚焦缩放 */
+  border:1.5px solid var(--line); border-radius:10px; background:#fbfdff;
+  color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s;
+  font-family:inherit;
+}
+.form-group input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.12); background:#fff; }
+.form-group textarea{
+  width:100%; min-height:70px; padding:10px 12px; font-size:16px; resize:vertical;
+  border:1.5px solid var(--line); border-radius:10px; background:#fbfdff;
+  color:var(--ink); outline:none; font-family:inherit; transition:border-color .15s, box-shadow .15s;
+}
+.form-group textarea:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.12); background:#fff; }
+/* 用时：分钟 / 秒两个输入并排 */
+.duration-row{ display:flex; gap:10px; }
+.duration-row .form-group{ flex:1; margin-bottom:15px; }
+.duration-row .unit{ position:relative; }
+.duration-row .unit span{ position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:13px; color:var(--muted); pointer-events:none; }
+.duration-row .unit input{ padding-right:34px; }
+
+.btn-submit{
+  width:100%; height:48px; border:none; border-radius:10px; cursor:pointer;
+  background:var(--blue); color:#fff; font-size:16px; font-weight:700; font-family:inherit;
+  transition:background .15s, transform .15s;
+}
+.btn-submit:hover{ background:var(--blue-bright); }
+.btn-submit:active{ transform:scale(.99); }
+.btn-submit:disabled{ background:#9bb8dd; cursor:not-allowed; }
+.form-msg{ margin-top:12px; font-size:14px; text-align:center; min-height:22px; }
+.form-msg.ok{ color:var(--green); }
+.form-msg.err{ color:var(--red); }
+
+/* ---------- 统计条 ---------- */
+.stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; }
+.stat{ background:var(--blue-soft); border-radius:12px; padding:14px 10px; text-align:center; }
+.stat .num{ font-size:22px; font-weight:800; color:var(--blue-deep); }
+.stat .num small{ font-size:13px; font-weight:600; }
+.stat .label{ font-size:12.5px; color:var(--muted); margin-top:2px; }
+
+/* ---------- 记录列表（桌面表格、窄屏自动堆叠为卡片） ---------- */
+.record-list{ display:flex; flex-direction:column; gap:10px; }
+.record{
+  display:grid; grid-template-columns:104px 84px 84px 84px 1fr; gap:10px; align-items:center;
+  border:1px solid var(--line); border-radius:12px; padding:12px 16px; background:#fbfdff;
+}
+.record.head{ background:var(--blue-soft); border-color:var(--blue-soft); font-size:13px; font-weight:700; color:var(--blue-deep); }
+.record .cell .k{ display:none; } /* 窄屏时显示的字段名，桌面隐藏 */
+.record .date{ font-weight:700; font-size:14.5px; }
+.record .val{ font-size:14.5px; font-variant-numeric:tabular-nums; }
+.record .note{ font-size:13.5px; color:var(--muted); overflow-wrap:anywhere; }
+.empty{ text-align:center; color:var(--muted); font-size:14.5px; padding:44px 10px; border:1.5px dashed var(--line); border-radius:12px; }
+/* 标题右侧的小操作按钮（清空本机记录） */
+.clear-btn{
+  margin-left:auto; font-size:12.5px; font-weight:500; color:var(--muted);
+  background:none; border:1px solid var(--line); border-radius:8px;
+  padding:4px 12px; cursor:pointer; font-family:inherit; transition:color .15s,border-color .15s;
+}
+.clear-btn:hover{ color:var(--red); border-color:var(--red); }
+.local-tip{ font-size:12.5px; color:var(--muted); margin:-6px 0 14px; }
+.filter-box{ margin:0 0 12px; }
+.filter-box input{
+  width:100%; height:42px; padding:0 12px; font-size:14.5px; font-family:inherit; color:var(--ink);
+  border:1.5px solid var(--line); border-radius:10px; background:#fbfdff; outline:none;
+}
+.filter-box input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.12); background:#fff; }
+
+/* ---------- 底部 ---------- */
+.site-footer{ text-align:center; padding:24px 10px 34px; font-size:13px; color:var(--muted); }
+
+/* ---------- 全局轻提示 ---------- */
+.toast{
+  position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(18px);
+  background:var(--ink); color:#fff; padding:11px 24px; border-radius:10px; font-size:14px;
+  opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; z-index:99;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ============================================================
+   响应式：手机端表单单列铺满、记录行堆叠成卡片
+   ============================================================ */
+@media (max-width:760px){
+  .layout{ grid-template-columns:1fr; }
+  .clear-btn{ min-height:44px; padding:8px 14px; }
+  .record{ grid-template-columns:1fr 1fr; gap:6px 12px; padding:14px 16px; }
+  .record.head{ display:none; } /* 手机端不显示表头，改为每格带字段名 */
+  .record .cell{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .record .cell .k{ display:inline; font-size:12.5px; color:var(--muted); }
+  .record .cell.date-cell{ grid-column:1 / -1; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  .record .cell.note-cell{ grid-column:1 / -1; }
+  .record .note{ text-align:right; }
+}
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
