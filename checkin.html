@@ -114,6 +114,12 @@ a{ color:var(--blue); text-decoration:none; }
 }
 .clear-btn:hover{ color:var(--red); border-color:var(--red); }
 .local-tip{ font-size:12.5px; color:var(--muted); margin:-6px 0 14px; }
+.filter-box{ margin:0 0 12px; }
+.filter-box input{
+  width:100%; height:42px; padding:0 12px; font-size:14.5px; font-family:inherit; color:var(--ink);
+  border:1.5px solid var(--line); border-radius:10px; background:#fbfdff; outline:none;
+}
+.filter-box input:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.12); background:#fff; }
 
 /* ---------- 底部 ---------- */
 .site-footer{ text-align:center; padding:24px 10px 34px; font-size:13px; color:var(--muted); }
@@ -217,6 +223,9 @@ a{ color:var(--blue); text-decoration:none; }
     <div class="card">
       <h2>打卡记录<button type="button" class="clear-btn" id="clearBtn">清空本机记录</button></h2>
       <p class="local-tip">记录保存在当前设备的浏览器里，换设备或清除浏览器数据不会同步。</p>
+      <div class="filter-box">
+        <input type="search" id="searchInput" placeholder="搜索备注 / 日期，如：间歇、2026-12" aria-label="搜索打卡记录">
+      </div>
       <!-- 表头（仅桌面显示） -->
       <div class="record head">
         <div>日期</div><div>距离</div><div>用时</div><div>平均配速</div><div>备注</div>
@@ -257,6 +266,7 @@ a{ color:var(--blue); text-decoration:none; }
   var submitBtn  = document.getElementById('submitBtn');
   var formMsg    = document.getElementById('formMsg');
   var recordList = document.getElementById('recordList');
+  var searchEl   = document.getElementById('searchInput');
   var toast      = document.getElementById('toast');
 
   /* ---------- 工具函数 ---------- */
@@ -308,7 +318,14 @@ a{ color:var(--blue); text-decoration:none; }
     }catch(e){ return []; }
   }
   function saveAll(items){
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }catch(e){
+      var isQuota = !!(e && (e.name === "QuotaExceededError" || e.name === "NS_ERROR_DOM_QUOTA_REACHED" || e.code === 22 || e.code === 1014));
+      var err = new Error(isQuota ? "本地存储空间不足" : "浏览器本地存储不可用");
+      err.isQuota = isQuota;
+      throw err;
+    }
   }
 
   // 新增一条记录，返回带 id / 时间 / 配速的完整对象
@@ -332,14 +349,18 @@ a{ color:var(--blue); text-decoration:none; }
     return item;
   }
 
-  /* ---------- 读取并渲染全部记录（按日期倒序） ---------- */
+  /* ---------- 读取并渲染全部记录（按日期倒序，支持备注/日期搜索） ---------- */
   function loadRecords(){
-    var items = getAll().slice().sort(function(a, b){
+    var all = getAll().slice().sort(function(a, b){
       if(a.run_date === b.run_date) return (b.id || 0) - (a.id || 0);
       return a.run_date < b.run_date ? 1 : -1;
     });
-    renderStats(items);
-    renderRecords(items);
+    renderStats(all);
+    var kw = (searchEl.value || "").trim().toLowerCase();
+    var items = !kw ? all : all.filter(function(it){
+      return ((it.run_date || "") + " " + (it.note || "")).toLowerCase().indexOf(kw) > -1;
+    });
+    renderRecords(items, kw, all.length);
   }
 
   // 顶部三项汇总
@@ -355,9 +376,11 @@ a{ color:var(--blue); text-decoration:none; }
   }
 
   // 记录列表
-  function renderRecords(items){
+  function renderRecords(items, kw, total){
     if(!items.length){
-      recordList.innerHTML = '<div class="empty">还没有打卡记录，去完成今天的第一跑吧。</div>';
+      recordList.innerHTML = total
+        ? '<div class="empty">没有匹配的打卡记录，换个关键词试试。</div>'
+        : '<div class="empty">还没有打卡记录，去完成今天的第一跑吧。</div>';
       return;
     }
     var html = items.map(function(it){
@@ -400,7 +423,9 @@ a{ color:var(--blue); text-decoration:none; }
     try{
       addRecord(payload);
     }catch(err){
-      setFormMsg("保存失败：浏览器存储不可用", "err");
+      setFormMsg(err && err.isQuota
+        ? "保存失败：本地存储空间不足，请先到「我的」页面导出备份，再清理旧记录"
+        : "保存失败：浏览器本地存储不可用（无痕 / 隐私模式可能受限）", "err");
       return;
     }
 
@@ -436,6 +461,7 @@ a{ color:var(--blue); text-decoration:none; }
       + String(d.getDate()).padStart(2,'0');
   })();
 
+  searchEl.addEventListener('input', loadRecords);
   document.getElementById('year').textContent = new Date().getFullYear();
   loadRecords();
 })();
