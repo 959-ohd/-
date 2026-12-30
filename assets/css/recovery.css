@@ -1,0 +1,101 @@
+/* 跑道笔记 · recovery.html 页面样式（独立文件）
+   公共颜色 / 圆角 / 阴影变量在 base.css 中定义 */
+
+/* 本页专用变量 */
+:root{
+  --green:#16a34a;
+  --red:#dc2626;
+  --orange:#c2410c;
+}
+
+/* ============================================================
+   恢复自查 · 样式（沿用全站蓝白变量）
+   ============================================================ */
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+a{ text-decoration:none; color:inherit; }
+.container{ max-width:820px; margin:0 auto; padding:0 20px; }
+
+/* 顶部 */
+.site-header{ background:linear-gradient(160deg,var(--blue-deep),var(--blue)); color:#fff; padding:26px 0 58px; }
+.header-row{ display:flex; align-items:center; gap:12px; }
+.header-row svg{ width:36px; height:36px; flex:none; }
+.header-row h1{ font-size:21px; font-weight:800; }
+.header-row small{ display:block; font-size:11px; opacity:.8; letter-spacing:2px; }
+.header-link{ margin-left:auto; font-size:13.5px; color:#cfe2ff; text-decoration:underline; white-space:nowrap; }
+
+.card{ background:var(--white); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin-top:-34px; margin-bottom:22px; position:relative; }
+.card h2{ font-size:17px; font-weight:800; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.card h2::before{ content:""; width:5px; height:18px; border-radius:3px; background:var(--blue); }
+
+/* 量表题目 */
+.q{ border-bottom:1px solid var(--line); padding:16px 0; }
+.q:last-of-type{ border-bottom:none; }
+.q-title{ font-size:15px; font-weight:700; margin-bottom:3px; }
+.q-desc{ font-size:12.5px; color:var(--muted); margin-bottom:10px; }
+.opts{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.opt{
+  padding:10px 6px; text-align:center; font-size:13px; line-height:1.4;
+  border:1.5px solid var(--line); border-radius:10px; background:#fbfdff;
+  cursor:pointer; font-family:inherit; color:var(--ink);
+  transition:border-color .16s, background .16s, color .16s;
+}
+.opt:hover{ border-color:#b9d3f7; }
+.opt.on{ border-color:var(--blue); background:var(--blue-soft); color:var(--blue-deep); font-weight:700; }
+.opt .s{ display:block; font-size:11px; color:var(--muted); font-weight:400; margin-top:2px; }
+.opt.on .s{ color:var(--blue); }
+
+/* 疼痛专项（独立，不计分，但会直接提示） */
+.pain-box{ background:#fff8f4; border:1px solid #f5d9c8; border-radius:11px; padding:14px 16px; margin:8px 0 4px; }
+.pain-box .q-title{ color:var(--orange); }
+.pain-opts{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.pain-opts .opt{ font-size:12.5px; }
+.pain-opts .opt.on{ border-color:var(--orange); background:#fff1e8; color:var(--orange); }
+
+.btn{
+  width:100%; height:48px; border:none; border-radius:10px; background:var(--blue);
+  color:#fff; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; margin-top:16px;
+}
+.btn:hover{ background:var(--blue-bright); }
+
+/* 结果 */
+.result{ display:none; border-radius:12px; padding:20px 22px; margin-top:18px; }
+.result.show{ display:block; }
+.result.green{ background:#ecf9f0; border:1px solid #b7e4c7; }
+.result.yellow{ background:#fffaf0; border:1px solid #f7dcb0; }
+.result.red{ background:#fff4f4; border:1px solid #f5c2c2; }
+.result .level{ font-size:20px; font-weight:800; margin-bottom:6px; }
+.result.green .level{ color:var(--green); }
+.result.yellow .level{ color:var(--orange); }
+.result.red .level{ color:var(--red); }
+.result .score{ font-size:13px; color:var(--muted); margin-bottom:10px; }
+.result ul{ list-style:none; }
+.result li{ font-size:14px; padding:4px 0 4px 18px; position:relative; }
+.result li::before{ content:""; width:6px; height:6px; border-radius:50%; background:currentColor; opacity:.5; position:absolute; left:4px; top:12px; }
+
+/* 历史 */
+.hist-list{ display:flex; flex-direction:column; gap:8px; }
+.hist-row{ display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:10px 13px; background:#fbfdff; font-size:13.5px; }
+.hist-row .dot{ width:10px; height:10px; border-radius:50%; flex:none; }
+.hist-row .dot.green{ background:var(--green); } .hist-row .dot.yellow{ background:#f59e0b; } .hist-row .dot.red{ background:var(--red); }
+.hist-row .t{ color:var(--muted); margin-left:auto; font-size:12.5px; white-space:nowrap; }
+.empty{ color:var(--muted); font-size:14px; text-align:center; padding:14px 0; }
+
+/* 科普小卡 */
+.tip-list li{ font-size:14px; margin:6px 0; padding-left:18px; position:relative; color:var(--ink); }
+.tip-list li::before{ content:""; position:absolute; left:0; top:11px; width:7px; height:7px; border-radius:50%; background:#9ec5ff; }
+.tip-list li b{ color:var(--blue-deep); }
+
+.site-footer{ text-align:center; padding:10px 10px 34px; font-size:12.5px; color:var(--muted); }
+.site-footer a{ color:var(--blue); }
+
+@media (max-width:560px){
+  .opts{ grid-template-columns:1fr 1fr; }
+  .pain-opts{ grid-template-columns:1fr; }
+  .card{ padding:20px 16px; }
+}
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
