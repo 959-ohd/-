@@ -3,345 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>跑道笔记 - 少年中长跑训练站</title>
-<meta name="description" content="跑道笔记：两个热爱跑步和编程的学生搭建的中长跑训练站，分享中考体育1000/800米、间歇跑训练经验，提供配速计算器、间歇跑计时器、心率区间计算器等免费小工具。">
-
-<!-- 内联 SVG favicon：蓝色圆角底 + 白色跑道分道线，零外部请求 -->
+<title>登录 · 跑道笔记</title>
+<meta name="description" content="跑道笔记登录入口：输入一个昵称即可进入，开始使用训练计划、配速计算、跑步打卡、成绩记录与跑步知识库。本地登录，不联网、不设密码。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231668dc'/%3E%3Cg stroke='white' stroke-width='4' stroke-linecap='round' fill='none'%3E%3Cpath d='M14 50 L30 18'/%3E%3Cpath d='M27 50 L33 18'/%3E%3Cpath d='M40 50 L36 18'/%3E%3Cpath d='M53 50 L39 18'/%3E%3C/g%3E%3C/svg%3E">
-
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/index.css">
+<link rel="stylesheet" href="assets/css/login.css">
+<script src="assets/js/auth.js"></script>
 </head>
-<body>
+<body class="login-body">
 
 <!-- ============================================================
-     1. 顶部导航栏
+     登录入口：第一页。输入昵称后进入功能面板 dashboard.html
+     左侧品牌介绍 + 右侧表单，整体沿用全站蓝白运动风
      ============================================================ -->
-<header class="navbar" id="top">
-  <div class="nav-inner">
-    <!-- Logo：内联 SVG 跑道分道线 -->
-    <a class="logo" href="#top" aria-label="跑道笔记首页">
-      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#1668dc"/>
-        <g stroke="#fff" stroke-width="4" stroke-linecap="round">
-          <path d="M14 50 L30 18"/><path d="M27 50 L33 18"/>
-          <path d="M40 50 L36 18"/><path d="M53 50 L39 18"/>
-        </g>
-      </svg>
-      <span>跑道笔记<small>TRACK NOTES</small></span>
-    </a>
+<main class="login-stage">
+  <section class="login-card" aria-label="登录跑道笔记">
 
-    <!-- 汉堡按钮（仅移动端可见） -->
-    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false">
-      <span></span>
-    </button>
-
-    <!-- 导航链接：有对应板块的走锚点；暂未上线的板块由 JS 弹 toast 提示 -->
-    <nav class="nav-links" id="navLinks" aria-label="主导航">
-      <a href="#top">首页</a>
-      <a href="#tools">跑步工具</a>
-      <a href="knowledge.html">训练知识</a>
-      <a href="training-notes.html">训练笔记</a>
-      <a href="records.html">成绩记录</a>
-      <a href="#about">关于我们</a>
-      <a href="#contact">定制服务</a>
-      <a href="account.html">我的</a>
-    </nav>
-  </div>
-</header>
-
-<!-- ============================================================
-     2. 首页横幅
-     ============================================================ -->
-<section class="hero">
-  <div class="container hero-inner">
-    <span class="hero-badge">中学生自建 · 工具永久免费</span>
-    <h1>跑道笔记<br>少年中长跑训练站</h1>
-    <p class="sub">中考体育 1000 / 800 米、间歇跑、配速计算——把训练里常用的计算，做成打开就能用的网页小工具。</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#tools">开始使用工具</a>
-      <a class="btn btn-ghost" href="#about">了解跑道笔记</a>
-    </div>
-  </div>
-
-  <!-- 底部透视跑道装饰（内联 SVG，分道线向远处汇聚） -->
-  <svg class="hero-track" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g stroke="rgba(255,255,255,.5)" stroke-width="2.5">
-      <path d="M180 150 L700 44"/><path d="M430 150 L712 44"/>
-      <path d="M680 150 L720 44"/><path d="M1010 150 L728 44"/>
-      <path d="M1260 150 L740 44"/>
-    </g>
-    <line x1="640" y1="44" x2="800" y2="44" stroke="rgba(255,255,255,.5)" stroke-width="2.5"/>
-  </svg>
-</section>
-
-<!-- ============================================================
-     3. 工具入口卡片（点击跳转对应工具页面）
-     ============================================================ -->
-<section class="tools" id="tools">
-  <div class="container">
-    <div class="sec-head reveal">
-      <h2>跑步小工具</h2>
-      <p>不用下载 App，手机和电脑浏览器打开即用</p>
-    </div>
-
-    <div class="tool-grid">
-      <!-- 工具一：配速计算器 -->
-      <a class="tool-card reveal" href="pace-calculator.html">
-        <div class="tool-icon">
-          <!-- 秒表图标 -->
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 2.6"/><path d="M12 6V3.5M10 3.5h4"/></svg>
-        </div>
-        <h3>配速计算器</h3>
-        <p>输入距离和完赛成绩，立刻算出每公里配速；也能按目标配速反推 1000 / 800 米完赛时间。</p>
-        <span class="tool-go">打开计算器</span>
-      </a>
-
-      <!-- 工具二：间歇跑计时器 -->
-      <a class="tool-card reveal" href="interval-timer.html">
-        <div class="tool-icon">
-          <!-- 循环计时图标 -->
-          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 7v4h-4"/><path d="M12 8v4l2.5 2"/></svg>
-        </div>
-        <h3>间歇跑计时器</h3>
-        <p>自定义快跑、慢跑的时长与组数，自动循环倒计时并在每段结束时提醒，练间歇不用盯着手表。</p>
-        <span class="tool-go">打开计时器</span>
-      </a>
-
-      <!-- 工具三：心率区间计算器 -->
-      <a class="tool-card reveal" href="heart-rate-zones.html">
-        <div class="tool-icon">
-          <!-- 心率/心电图标 -->
-          <svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>
-        </div>
-        <h3>心率区间计算器</h3>
-        <p>按年龄和静息心率估算五段训练心率区间，轻松判断自己是在热身、燃脂还是冲间歇。</p>
-        <span class="tool-go">打开计算器</span>
-      </a>
-
-      <!-- 工具四：跑步打卡（真实后端页面 checkin.html） -->
-      <a class="tool-card reveal" href="checkin.html">
-        <div class="tool-icon">
-          <!-- 日历对勾图标，表示打卡记录 -->
-          <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/><path d="M9 14.5l2.2 2.2L15.5 12"/></svg>
-        </div>
-        <h3>跑步打卡</h3>
-        <p>记录每次跑步的距离、用时和备注，自动统计总里程与平均配速，训练历史一目了然。</p>
-        <span class="tool-go">去打卡</span>
-      </a>
-    </div>
-
-    <!-- 训练计划生成器入口（全宽横幅，主推功能，实底高亮） -->
-    <a class="kb-entry kb-entry--plan reveal" href="plan-generator.html" style="margin-top:26px;background:linear-gradient(120deg,var(--blue-deep),var(--blue));border-color:var(--blue-deep);">
-      <span class="kb-icon" style="background:rgba(255,255,255,.18);">
-        <!-- 计划表图标 -->
-        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 2.5v4M16 2.5v4M4 9h16"/><path d="M8.5 13.5l2 2 4-4"/></svg>
-      </span>
-      <span>
-        <h3 style="color:#fff;">训练计划生成器</h3>
-        <p style="color:rgba(255,255,255,.85);">输入成绩、每周练几天、还剩几周，自动生成分阶段计划与配速参考；800/1000 米到 5 公里、10 公里、半马、全马都能算，需要一对一专项定制也可联系我们。</p>
-      </span>
-      <span class="kb-go" style="border-color:#fff;color:#fff;background:rgba(255,255,255,.12);">去生成计划</span>
-    </a>
-
-    <!-- 跑步知识库入口（全宽横幅） -->
-    <a class="kb-entry reveal" href="knowledge.html" style="margin-top:14px;">
-      <span class="kb-icon">
-        <!-- 书本图标 -->
-        <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v15h6.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>
-      </span>
-      <span>
-        <h3>跑步知识库</h3>
-        <p>超量恢复、间歇跑、乳酸阈值、心率区间、损伤预防、中考战术……20 篇训练理论，输入关键词即可检索。</p>
-      </span>
-      <span class="kb-go">去查知识</span>
-    </a>
-
-    <!-- 训练笔记入口（全宽横幅，复用知识库横幅样式） -->
-    <a class="kb-entry reveal" href="training-notes.html" style="margin-top:14px;background:linear-gradient(120deg,#f0f7ff,#f7fbff);">
-      <span class="kb-icon" style="background:var(--blue-deep);">
-        <!-- 笔记本/铅笔图标 -->
-        <svg viewBox="0 0 24 24"><path d="M5 4h10a1 1 0 0 1 1 1v14l-3-2-3 2-3-2V5a1 1 0 0 1 1-1z"/><path d="M18.5 6.5 16 9"/><path d="M19.5 4.5a2.1 2.1 0 0 1 0 3L15 12l-2 .5.5-2 4.5-4.5a2.1 2.1 0 0 1 3 0z"/></svg>
-      </span>
-      <span>
-        <h3>训练笔记</h3>
-        <p>8 周备考周期、间歇跑实操、考前减量、伤病处理、复盘模板……14 篇实战笔记，照着练、拿来改。</p>
-      </span>
-      <span class="kb-go">去看笔记</span>
-    </a>
-
-    <!-- 热身拉伸流程入口（全宽横幅，白底，与知识库同风格） -->
-    <a class="kb-entry reveal" href="warmup.html" style="margin-top:14px;">
-      <span class="kb-icon">
-        <!-- 跑步小人图标，表示跟着做的热身流程 -->
-        <svg viewBox="0 0 24 24"><circle cx="14.5" cy="5" r="2"/><path d="M14.5 8 L11.5 13 L13.5 16.5 L11.5 21"/><path d="M11.5 12.5 L7.5 12 L5 14.5"/><path d="M12 11.5 L16.5 10.5 L18.5 12.5"/><path d="M13.5 16.5 L10 18 L7.5 20.5"/><path d="M13.5 16.5 L16.5 19 L18.5 21"/></svg>
-      </span>
-      <span>
-        <h3>热身拉伸 · 操场跟着做</h3>
-        <p>跑前动态热身、赛后静态拉伸全套动作，带倒计时、自动连播和提示音，保持屏幕常亮，到操场跟着一步步做。</p>
-      </span>
-      <span class="kb-go">开始热身</span>
-    </a>
-
-    <!-- 实战指南入口（全宽横幅，浅蓝底，与训练笔记同风格） -->
-    <a class="kb-entry reveal" href="guide.html" style="margin-top:14px;background:linear-gradient(120deg,#f0f7ff,#f7fbff);">
-      <span class="kb-icon" style="background:var(--blue-deep);">
-        <!-- 书签图标，表示实战指南 -->
-        <svg viewBox="0 0 24 24"><path d="M6 3.5h12a1 1 0 0 1 1 1V20.5l-7-4.5-7 4.5V4.5a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 11h6"/></svg>
-      </span>
-      <span>
-        <h3>实战指南：装备 · 饮食 · 考场</h3>
-        <p>平价跑鞋、运动袜、心率手环避雷（不带货），赛前怎么吃、补糖与电解质的食堂版做法，起跑、跟跑、冲刺和体测考场避坑。</p>
-      </span>
-      <span class="kb-go">去看指南</span>
-    </a>
-
-    <!-- ===== 训练管理：成绩 / 恢复 / 力量（三卡一行） ===== -->
-    <div class="sec-head reveal" style="margin:52px 0 22px;">
-      <h2 style="font-size:20px;">训练管理</h2>
-      <p>记成绩、看恢复、补力量——练得对，比练得多更重要</p>
-    </div>
-
-    <div class="tool-grid tool-grid--3">
-      <!-- 成绩记录本 -->
-      <a class="tool-card reveal" href="records.html">
-        <div class="tool-icon">
-          <!-- 上升折线图标：成绩趋势 -->
-          <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 16l4.5-5.5 3.5 3L20 6"/><path d="M16.5 6H20v3.5"/></svg>
-        </div>
-        <h3>成绩记录本</h3>
-        <p>记录 800 米到全马的每次成绩，自动算 PB、配速和进步曲线。填 340 就是 3:40。</p>
-        <span class="tool-go">记录成绩</span>
-      </a>
-
-      <!-- 恢复自查 -->
-      <a class="tool-card reveal" href="recovery.html">
-        <div class="tool-icon">
-          <!-- 心形脉搏图标：恢复状态 -->
-          <svg viewBox="0 0 24 24"><path d="M3 12h4l2-4 3 8 2.5-5H21"/><path d="M12 20.5c-4-3.2-6.5-5.6-6.5-8.3"/></svg>
-        </div>
-        <h3>恢复自查</h3>
-        <p>晨脉、睡眠、酸痛、训练欲望四项打分，告诉你今天该正常练、减量还是休息。</p>
-        <span class="tool-go">查一下状态</span>
-      </a>
-
-      <!-- 力量与核心 -->
-      <a class="tool-card reveal" href="strength.html">
-        <div class="tool-icon">
-          <!-- 哑铃图标：力量训练 -->
-          <svg viewBox="0 0 24 24"><path d="M4 9v6M7 7.5v9M17 7.5v9M20 9v6"/><path d="M7 12h10"/></svg>
-        </div>
-        <h3>力量与核心</h3>
-        <p>赛前激活、日常补强、伤后恢复三组自重动作，操场或宿舍就能做，不用器械。</p>
-        <span class="tool-go">看动作库</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     4. 简介板块：关于我们
-     ============================================================ -->
-<section class="about" id="about">
-  <div class="container about-grid">
-    <div class="about-text reveal">
-      <h2>几个学生，一群热爱跑步，一群热爱编程</h2>
-      <p><strong>跑道笔记</strong>是我们一起搭建的业余项目。几个人在跑道上练 1000 米、跑间歇有氧，把踩过的坑和训练心得记下来；把训练中反复要算的东西，写成打开网页就能用的小工具。</p>
-      <p>我们都还是学生，网站没有广告、不收费，只想把自己觉得好用的东西分享给同样在备考中考体育、喜欢中长跑的同学。</p>
-
-      <div class="member-list">
-        <div class="member">
-          <div class="member-dot">跑</div>
-          <div>
-            <h4>跑者 · 负责训练内容</h4>
-            <span>整理 1000 / 800 米备考经验、间歇跑计划与配速心得</span>
-          </div>
-        </div>
-        <div class="member">
-          <div class="member-dot">码</div>
-          <div>
-            <h4>开发者 · 负责工具搭建</h4>
-            <span>用原生 HTML / CSS / JavaScript 写免费、无广告的网页小工具</span>
-          </div>
-        </div>
+    <!-- 左：品牌介绍 -->
+    <div class="login-brand">
+      <div class="brand-top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="rgba(255,255,255,.18)"/>
+          <g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M14 50 L30 18"/><path d="M27 50 L33 18"/>
+            <path d="M40 50 L36 18"/><path d="M53 50 L39 18"/>
+          </g>
+        </svg>
+        <div><b>跑道笔记</b><small>TRACK NOTES</small></div>
       </div>
-    </div>
 
-    <!-- 右侧跑道徽章 -->
-    <div class="about-visual reveal">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <g stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none">
-          <path d="M14 50 L30 18"/><path d="M27 50 L33 18"/>
-          <path d="M40 50 L36 18"/><path d="M53 50 L39 18"/>
-        </g>
-      </svg>
-      <div class="big">跑道笔记</div>
-      <div class="small">TRACK NOTES · 少年中长跑训练站</div>
-      <ul>
-        <li>中考体育 1000 / 800 米</li>
-        <li>间歇跑与配速训练</li>
-        <li>免费工具，手机电脑通用</li>
+      <h1>少年的<br>中长跑训练站</h1>
+      <p class="brand-sub">几个热爱跑步和编程的学生一起做的免费小站，没有广告、不收费。</p>
+
+      <ul class="brand-tags">
+        <li>训练计划生成</li>
+        <li>配速 / 心率计算</li>
+        <li>跑步打卡</li>
+        <li>成绩记录本</li>
+        <li>跑步知识库</li>
+        <li>热身拉伸流程</li>
       </ul>
+
+      <!-- 底部透视跑道装饰（内联 SVG，分道线向远处汇聚） -->
+      <svg class="brand-track" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g stroke="rgba(255,255,255,.45)" stroke-width="2.5">
+          <path d="M180 150 L700 44"/><path d="M430 150 L712 44"/>
+          <path d="M680 150 L720 44"/><path d="M1010 150 L728 44"/>
+          <path d="M1260 150 L740 44"/>
+        </g>
+        <line x1="640" y1="44" x2="800" y2="44" stroke="rgba(255,255,255,.45)" stroke-width="2.5"/>
+      </svg>
     </div>
-  </div>
-</section>
 
-<!-- ============================================================
-     4.5 请作者喝杯水（自愿打赏，位于底部上方）
-     ============================================================ -->
-<section class="donate" id="donate">
-  <div class="container">
-    <div class="donate-card reveal">
-      <h3>请作者喝杯水</h3>
-      <p>跑道笔记的工具、知识库和训练计划都免费、无广告，由几个学生在课余时间维护。</p>
-      <p>如果它真的帮到了你的训练，你可以自愿打赏一瓶水，支持我们继续更新；不打赏也完全不影响使用任何功能。</p>
+    <!-- 右：登录表单 -->
+    <div class="login-panel">
+      <span class="panel-badge">本地登录 · 不需要密码</span>
+      <h2>欢迎来到跑道笔记</h2>
+      <p class="panel-sub">输入一个昵称就能开始，训练数据保存在这台设备的浏览器里。</p>
 
-      <!-- 收款码：已接入同目录 qrcode.png（微信收款码）；想更换，直接替换该图片文件即可。 -->
-      <img class="qr-img" src="qrcode.png" alt="微信收款码" loading="lazy" style="width:184px;height:184px;object-fit:contain;border-radius:12px;border:1px solid #e3edfb;background:#fff;margin:18px auto 10px;display:block">
-      <p class="vol">自愿支持 · 金额随意 · 感谢每一位为跑道笔记补水的跑者</p>
-    </div>
-  </div>
-</section>
+      <form id="loginForm" novalidate>
+        <label for="nickname">你的昵称</label>
+        <input type="text" id="nickname" name="nickname" maxlength="16" placeholder="比如：ohd、小跑、初三冲刺" autocomplete="nickname" autofocus>
+        <p class="login-err" id="loginErr" role="alert"></p>
+        <p class="next-tip" id="nextTip" hidden></p>
+        <button type="submit" class="login-btn" id="loginBtn">进入跑道笔记 →</button>
+      </form>
 
-<!-- ============================================================
-     5. 底部（含定制服务入口锚点 #contact）
-     ============================================================ -->
-<footer class="footer" id="contact">
-  <div class="container">
-    <div class="footer-top">
-      <div>
-        <h4>跑道笔记 · Track Notes</h4>
-        <p>一群热爱跑步和编程的学生，一起做的中长跑训练小站。</p>
-        <p class="footer-note">可定制网页小工具，联系咨询</p>
-        <p class="footer-contact">定制网页小工具 · QQ 邮箱：<a href="mailto:765041959@qq.com">765041959@qq.com</a></p>
-      </div>
-      <div>
-        <h4>快速入口</h4>
-        <p><a href="pace-calculator.html">配速计算器</a></p>
-        <p><a href="interval-timer.html">间歇跑计时器</a></p>
-        <p><a href="heart-rate-zones.html">心率区间计算器</a></p>
-        <p><a href="knowledge.html">跑步知识库</a></p>
-        <p><a href="training-notes.html">训练笔记</a></p>
-        <p><a href="warmup.html">热身拉伸</a></p>
-        <p><a href="guide.html">实战指南</a></p>
-        <p><a href="plan-generator.html">训练计划</a></p>
-        <p><a href="records.html">成绩记录本</a></p>
-        <p><a href="recovery.html">恢复自查</a></p>
-        <p><a href="strength.html">力量与核心</a></p>
-        <p><a href="checkin.html">跑步打卡</a></p>
-        <p><a href="account.html">我的数据 / 备份</a></p>
+      <p class="panel-note">昵称和数据只存在本机，不会上传到任何服务器；换手机时可在「我的」页面导出备份码搬走数据。</p>
+
+      <div class="panel-foot">
+        <span>定制网页小工具 · QQ 邮箱：<a href="mailto:765041959@qq.com">765041959@qq.com</a></span>
+        <span>© <span id="year">2026</span> 跑道笔记</span>
       </div>
     </div>
-    <!-- 年份由 JS 自动更新 -->
-    <div class="footer-bottom">
-      © <span id="year">2026</span> 跑道笔记 Track Notes · 本站为学生业余作品，仅供训练参考
-    </div>
-  </div>
-</footer>
 
-<!-- 全局轻提示 -->
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </section>
+</main>
 
-<script src="assets/js/index.js"></script>
+<script src="assets/js/login.js"></script>
 </body>
 </html>
