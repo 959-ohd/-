@@ -44,6 +44,17 @@ body{
   .stat-box{ min-width:calc(50% - 5px); }
 }
 
+/* 本地存储占用条 */
+.storage-box{ margin-top:16px; }
+.storage-head{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-bottom:6px; }
+.storage-bar{ height:8px; border-radius:99px; background:#e6effc; overflow:hidden; }
+.storage-bar i{ display:block; height:100%; width:0; border-radius:99px; background:var(--blue); transition:width .3s; }
+.storage-bar.warn i{ background:#e08a1e; }
+.storage-warn{ font-size:12.5px; color:#b45309; background:#fff7e8; border:1px solid #f5d7a6; border-radius:8px; padding:7px 10px; margin-top:8px; }
+.backup-status{ font-size:13px; margin-top:8px; color:var(--muted); }
+.backup-status.ok{ color:var(--ok); }
+.backup-status.warn{ color:#b45309; }
+
 .section-title{ font-size:15px; font-weight:800; color:var(--blue-deep); margin:0 0 6px; }
 .step-tag{ display:inline-block; background:var(--blue); color:#fff; font-size:12px; font-weight:700;
   border-radius:6px; padding:1px 8px; margin-right:8px; vertical-align:1px; }
@@ -114,12 +125,18 @@ textarea:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.
       <div class="stat-box"><div class="n" id="statPlan">0<small> 份</small></div><div class="l">收藏计划</div></div>
       <div class="stat-box"><div class="n" id="statRecord">0<small> 条</small></div><div class="l">成绩记录</div></div>
     </div>
+    <div class="storage-box">
+      <div class="storage-head"><span>本地存储占用</span><span id="storageText">—</span></div>
+      <div class="storage-bar" id="storageBar"><i id="storageFill"></i></div>
+      <p class="storage-warn" id="storageWarn" style="display:none">存储占用已超过 70%，建议先在下方导出备份，再清理一些旧记录。</p>
+    </div>
   </section>
 
   <!-- 备份与恢复 -->
   <section class="card">
     <div class="section-title"><span class="step-tag">旧手机</span>导出备份</div>
     <p class="step-desc">两种方式任选：复制一段“备份码”（发给自己的微信/QQ/备忘录），或下载一个 .json 备份文件。</p>
+    <p class="backup-status" id="backupStatus"></p>
     <textarea id="codeBox" readonly placeholder="点下面按钮，这里会生成备份码；全选复制后保存好。"></textarea>
     <div class="btn-row">
       <button class="btn btn-primary" id="copyCodeBtn" type="button">生成并复制备份码</button>
@@ -165,6 +182,50 @@ textarea:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
+  /* ---------- 本地存储占用 & 备份状态 ---------- */
+  function pad2(n){ return String(n).padStart(2,"0"); }
+  function formatBytes(b){
+    if(b < 1024) return b + " B";
+    if(b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+    return (b / 1024 / 1024).toFixed(2) + " MB";
+  }
+  function renderStorage(){
+    var u = PDStore.storageUsage();
+    var pct = Math.min(100, u.bytes / u.limit * 100);
+    $("storageFill").style.width = Math.max(pct, 0.5) + "%";
+    $("storageText").textContent = formatBytes(u.bytes) + " / 约 5 MB（" + pct.toFixed(1) + "%）";
+    var warn = pct >= 70;
+    $("storageBar").className = "storage-bar" + (warn ? " warn" : "");
+    $("storageWarn").style.display = warn ? "" : "none";
+  }
+  function renderBackupStatus(hasData){
+    var el = $("backupStatus");
+    var last = PDStore.getLastBackup();
+    if(!last){
+      if(hasData){
+        el.className = "backup-status warn";
+        el.textContent = "还没有导出过备份，建议现在备份一次（清除浏览器数据后记录无法找回）。";
+      }else{
+        el.className = "backup-status";
+        el.textContent = "目前还没有可备份的数据；开始打卡或记成绩后再来导出。";
+      }
+      return;
+    }
+    var d = new Date(last);
+    if(isNaN(d.getTime())){ el.className = "backup-status"; el.textContent = ""; return; }
+    var text = d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate())
+      + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+    var days = Math.floor((Date.now() - d.getTime()) / 86400000);
+    var ago = days <= 0 ? "今天" : (days + " 天前");
+    if(days > 14){
+      el.className = "backup-status warn";
+      el.textContent = "上次导出备份：" + text + "（" + ago + "，已经超过两周，建议重新导出一次）";
+    }else{
+      el.className = "backup-status ok";
+      el.textContent = "上次导出备份：" + text + "（" + ago + "）";
+    }
+  }
+
   /* ---------- 概况 + 收藏列表 ---------- */
   function render(){
     var checkins = PDStore.getCheckins();
@@ -173,10 +234,13 @@ textarea:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.
     $("statCount").innerHTML = checkins.length + '<small> 次</small>';
     $("statKm").innerHTML = km.toFixed(1) + '<small> km</small>';
     $("statPlan").innerHTML = plans.length + '<small> 份</small>';
-    // 成绩记录条数（records.html 写入的同一个键）
-    var records = [];
-    try{ records = JSON.parse(localStorage.getItem('track_notes_records_v1')) || []; }catch(e){ records = []; }
-    $("statRecord").innerHTML = (Array.isArray(records) ? records.length : 0) + '<small> 条</small>';
+    // 成绩记录与恢复自查（由 records.html / recovery.html 写入的同一个键）
+    var records = PDStore.getRecords();
+    var recovery = PDStore.getRecovery();
+    $("statRecord").innerHTML = records.length + '<small> 条</small>';
+
+    renderStorage();
+    renderBackupStatus(!!(checkins.length || plans.length || records.length || recovery.length));
 
     if(!plans.length){
       $("planList").innerHTML = '<div class="empty-line">还没有收藏，去 <a href="plan-generator.html">训练计划生成器</a> 生成后点“收藏计划”。</div>';
@@ -218,6 +282,8 @@ textarea:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.
   $("copyCodeBtn").addEventListener("click", function(){
     var code = PDStore.encodeBackup(PDStore.buildBackup());
     $("codeBox").value = code;
+    PDStore.markBackup();
+    renderBackupStatus(true);
     var btn = this;
     copyText(code).then(function(){
       var old = btn.textContent;
@@ -233,6 +299,7 @@ textarea:focus{ border-color:var(--blue); box-shadow:0 0 0 3px rgba(22,104,220,.
   /* ---------- 导出：下载文件 ---------- */
   $("downloadBtn").addEventListener("click", function(){
     PDStore.downloadBackup();
+    renderBackupStatus(true);
   });
 
   /* ---------- 导入：备份码 ---------- */
